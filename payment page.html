@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parivahan - Secure Payment</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { background-color: #f8f9fa; padding: 50px 8%; color: #333; }
+
+        .payment-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* 1. Left Side: Payment Methods */
+        .payment-methods {
+            flex: 2;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .method-option {
+            border: 1.5px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            /* HIGHLIGHT: Smooth transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .method-option:hover, .method-option.active {
+            border-color: #007bff;
+            background: rgba(0, 123, 255, 0.02);
+        }
+
+        .method-option input[type="radio"] { accent-color: #007bff; transform: scale(1.2); }
+
+        /* Card Form Styling */
+        .card-form { margin-top: 25px; }
+        .input-row { display: flex; gap: 15px; margin-top: 15px; }
+        
+        .input-group { margin-bottom: 15px; flex: 1; }
+        .input-group label { display: block; font-size: 13px; margin-bottom: 5px; color: #666; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            /* HIGHLIGHT: Input focus transition 0.5s */
+            transition: all 0.5s ease;
+        }
+        .input-group input:focus { border-color: #007bff; box-shadow: 0 0 8px rgba(0,123,255,0.1); }
+
+        /* 2. Right Side: Order Summary */
+        .order-summary {
+            flex: 1;
+            background: #000;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; }
+        .total { border-top: 1px solid #333; padding-top: 15px; margin-top: 15px; font-size: 20px; font-weight: bold; }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            /* HIGHLIGHT: Button hover transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .btn-pay:hover {
+            background: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,123,255,0.3);
+        }
+
+        .secure-tag { text-align: center; margin-top: 15px; font-size: 12px; color: #888; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+        @media (max-width: 768px) { .payment-container { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <h2 style="text-align: center; margin-bottom: 40px;">Complete Your <span>Payment</span></h2>
+
+    <div class="payment-container">
+        
+        <div class="payment-methods">
+            <h3 style="margin-bottom: 20px;">Choose Payment Method</h3>
+            
+            <div class="method-option active">
+                <input type="radio" name="pay" checked>
+                <strong>Credit / Debit Card</strong>
+            </div>
+
+            <div class="card-form">
+                <div class="input-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="Full Name on Card">
+                </div>
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="0000 0000 0000 0000">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY">
+                    </div>
+                    <div class="input-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="***">
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="pay">
+                <strong>UPI (PhonePe / Google Pay)</strong>
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="pay">
+                <strong>Net Banking</strong>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h3 style="margin-bottom: 20px; color: #007bff;">Booking Summary</h3>
+            <div class="summary-item"><span>Bus Type:</span> <span>Volvo AC</span></div>
+            <div class="summary-item"><span>Seats:</span> <span>15, 16</span></div>
+            <div class="summary-item"><span>Base Fare:</span> <span>₹2,400</span></div>
+            <div class="summary-item"><span>Tax & Fees:</span> <span>₹120</span></div>
+            
+            <div class="total">
+                <span>Total:</span>
+                <span>₹2,520</span>
+            </div>
+
+            <button class="btn-pay">PAY SECURELY</button>
+            <a href="qrcode.html" class="btn-pay">pay securely</a>
+            <div class="secure-tag">
+                
+                🔒 SSL Encrypted & Secure Payment
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

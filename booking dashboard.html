@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parivahan - Booking Dashboard</title>
+    <style>
+        /* 1. Reset & Layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* 2. Header / Navbar */
+        .header {
+            background: #000;
+            color: white;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 24px; font-weight: bold; }
+        .logo span { color: #007bff; }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            /* HIGHLIGHT: Hover transition 0.5s */
+            transition: color 0.5s ease;
+        }
+
+        .user-profile:hover { color: #007bff; }
+
+        /* 3. Search Bar Section */
+        .search-section {
+            background: #007bff;
+            padding: 60px 8%;
+            text-align: center;
+            color: white;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-top: -80px; /* Overlap effect */
+            position: relative;
+            z-index: 10;
+        }
+
+        .input-group { flex: 1; text-align: left; }
+        .input-group label { display: block; font-size: 12px; color: #666; margin-bottom: 5px; }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            /* HIGHLIGHT: Focus transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .input-group input:focus { border-color: #007bff; box-shadow: 0 0 8px rgba(0,123,255,0.2); }
+
+        .btn-search {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            /* HIGHLIGHT: Button transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .btn-search:hover { background: #333; transform: scale(1.05); }
+
+        /* 4. Main Content: Bus Results */
+        .main-container {
+            padding: 50px 8%;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Sidebar Filters */
+        .filters {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        /* Bus Cards List */
+        .bus-list { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+        .bus-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #007bff;
+            /* HIGHLIGHT: Card hover transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .bus-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .bus-info h3 { font-size: 20px; margin-bottom: 5px; }
+        .bus-info p { color: #777; font-size: 14px; }
+
+        .bus-timing { text-align: center; }
+        .bus-timing h4 { font-size: 18px; color: #333; }
+
+        .bus-price { text-align: right; }
+        .price { font-size: 24px; font-weight: 800; color: #007bff; }
+
+        .btn-book {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #000;
+            color: white;
+            border: none;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.5s;
+        }
+
+        .btn-book:hover { background: #007bff; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .search-box { flex-direction: column; margin-top: 20px; }
+            .main-container { flex-direction: column; }
+            .filters { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Pari<span>vahan</span></div>
+        <div class="user-profile">
+            <span>Welcome, <strong>Saurabh</strong></span>
+            <div style="width: 35px; height: 35px; background: #007bff; border-radius: 50%;"></div>
+        </div>
+    </header>
+
+    <div class="search-section">
+        <h1>Find Your Next Journey</h1>
+        <p>Book tickets for 500+ cities across India</p>
+    </div>
+
+    <div style="padding: 0 8%;">
+        <div class="search-box">
+            <div class="input-group">
+                <label>FROM</label>
+                <input type="text" value="Delhi">
+            </div>
+            <div class="input-group">
+                <label>TO</label>
+                <input type="text" placeholder="Destination City">
+            </div>
+            <div class="input-group">
+                <label>DATE</label>
+                <input type="date">
+            </div>
+            <button class="btn-search">SEARCH</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        
+        <aside class="filters">
+            <h3 style="margin-bottom: 15px;">Filters</h3>
+            <hr style="margin-bottom: 15px; border: 0.5px solid #eee;">
+            <p><strong>Bus Type</strong></p>
+            <div style="margin: 10px 0;">
+                <input type="checkbox"> AC <br>
+                <input type="checkbox"> Non-AC <br>
+                <input type="checkbox"> Sleeper
+            </div>
+        </aside>
+
+        <section class="bus-list">
+            
+            <div class="bus-card">
+                <div class="bus-info">
+                    <h3>Super Deluxe Express</h3>
+                    <p>AC Sleeper (2+1) | Rating: ⭐ 4.5</p>
+                </div>
+                <div class="bus-timing">
+                    <h4>21:00 — 06:00</h4>
+                    <p>9h 00m Duration</p>
+                </div>
+                        <div class="bus-price">
+                            <div class="price">₹850</div>
+                            <a href="select seat.html" class="btn-book">Select Seat</a>
+                        </div>
+            </div>
+
+            <div class="bus-card">
+                <div class="bus-info">
+                    <h3>Parivahan Volvo G4</h3>
+                    <p>Multi-Axle Luxury | Rating: ⭐ 4.8</p>
+                </div>
+                <div class="bus-timing">
+                    <h4>22:30 — 07:15</h4>
+                    <p>8h 45m Duration</p>
+                </div>
+                <div class="bus-price">
+                    <div class="price">₹1,200</div>
+                    <a href="select seat.html" class="btn-book">Select Seat</a>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+</body>
+</html>

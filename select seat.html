@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parivahan - Select Your Seat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { background-color: #f4f7f6; padding: 40px 8%; color: #333; }
+
+        .container { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+
+        /* 1. Bus Layout Styling */
+        .bus-container {
+            background: white;
+            padding: 30px;
+            border: 3px solid #ddd;
+            border-radius: 20px 80px 20px 20px; /* Front side rounded like a bus */
+            width: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .driver-section { text-align: right; margin-bottom: 30px; padding-right: 10px; }
+        .steering { width: 40px; opacity: 0.4; }
+
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 45px); /* 6 rows of seats */
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Middle Gangway/Rasta */
+        .seats-grid .gap { grid-row: 3 / 4; height: 30px; } 
+
+        .seat {
+            width: 45px;
+            height: 45px;
+            background: #eee;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #777;
+            /* HIGHLIGHT: Seat transition 0.5s */
+            transition: all 0.5s ease;
+        }
+
+        .seat:hover:not(.booked) {
+            background: #d1e7ff;
+            border-color: #007bff;
+            transform: scale(1.1);
+        }
+
+        .seat.selected {
+            background: #007bff !important;
+            border-color: #0056b3 !important;
+            color: white !important;
+        }
+
+        .seat.booked {
+            background: #ffcccc;
+            border-color: #ff8888;
+            cursor: not-allowed;
+            color: #d33;
+        }
+
+        /* 2. Legend (Info) */
+        .legend {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .box { width: 20px; height: 20px; border-radius: 4px; }
+
+        /* 3. Checkout Card */
+        .checkout-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .checkout-card h2 { margin-bottom: 20px; font-size: 22px; }
+        .price-details { border-top: 1px solid #eee; margin-top: 20px; padding-top: 20px; }
+
+        .btn-confirm {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            color: white;
+            border: none;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-align: center;
+        }
+
+        .btn-confirm:hover { background: #007bff; transform: translateY(-3px); }
+
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; margin-bottom: 40px;">Select Your <span>Seats</span></h1>
+
+    <div class="container">
+        
+        <div class="bus-container">
+            <div class="driver-section">
+                <img src="https://cdn-icons-png.flaticon.com/512/100/100068.png" class="steering" alt="driver">
+            </div>
+
+            <div class="seats-grid">
+                <div class="seat">01</div><div class="seat">07</div><div class="seat booked">13</div><div class="seat">19</div><div class="seat">25</div><div class="seat">31</div>
+                <div class="seat">02</div><div class="seat">08</div><div class="seat">14</div><div class="seat">20</div><div class="seat">26</div><div class="seat">32</div>
+                
+                <div class="gap" style="grid-column: 1 / 7;"></div>
+
+                <div class="seat">03</div><div class="seat booked">09</div><div class="seat">15</div><div class="seat">21</div><div class="seat">27</div><div class="seat">33</div>
+                <div class="seat">04</div><div class="seat">10</div><div class="seat">16</div><div class="seat">22</div><div class="seat">28</div><div class="seat">34</div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item"><div class="box" style="background: #eee; border: 1px solid #ccc;"></div> Available</div>
+                <div class="legend-item"><div class="box" style="background: #007bff;"></div> Selected</div>
+                <div class="legend-item"><div class="box" style="background: #ffcccc; border: 1px solid #ff8888;"></div> Booked</div>
+            </div>
+        </div>
+
+        <div class="checkout-card">
+            <h2>Journey Summary</h2>
+            <p><strong>Bus:</strong> Parivahan Volvo G4</p>
+            <p><strong>Route:</strong> Delhi to Jaipur</p>
+            
+            <div class="price-details">
+                <p>Selected Seats: <span id="seat-count" style="float: right; font-weight: bold; color: #007bff;">0</span></p>
+                <h3 style="margin-top: 10px;">Total Amount: <span style="float: right;">₹0</span></h3>
+            </div>
+
+            <a href="payment page.html" class="btn-confirm">CONFIRM BOOKING</a>
+        </div>
+
+    </div>
+
+    <script>
+        const seats = document.querySelectorAll('.seat:not(.booked)');
+        let count = 0;
+        
+        seats.forEach(seat => {
+            seat.addEventListener('click', () => {
+                seat.classList.toggle('selected');
+                const selected = document.querySelectorAll('.seat.selected').length;
+                document.getElementById('seat-count').innerText = selected;
+                document.querySelector('h3 span').innerText = '₹' + (selected * 1200);
+            });
+        });
+    </script>
+
+</body>
+</html>
