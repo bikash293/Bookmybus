@@ -1,0 +1,162 @@
+/* 1. General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+/* 2. Navbar Styling */
+.navbar {
+    background-color: #000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%; /* Spacing from edges */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+     /* transition: 0.5s; */
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: #007bff; /* Bright blue from image */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+     transition: 0.5s;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.5s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #007bff;
+}
+
+/* 3. Auth Buttons */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-login, .btn-signup {
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    padding: 8px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.5s;
+}
+
+.btn-login:hover, .btn-signup:hover {
+    background-color: #0056b3;
+}
+
+/* 4. Hero Section (Image and Text) */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.8) 20%, transparent 60%), 
+                url("frontrow-view-tourist-buses-shin.jpg"); /* Apni image file name check karein */
+    background-size: cover;
+    background-position: center right;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.hero-content {
+    max-width: 600px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 72px; /* Large heading like screenshot */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+.hero-content h1 span {
+    color: #007bff;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #ccc;
+    max-width: 500px;
+}
+
+/* 5. Buy Ticket Button */
+.btn-buy {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.btn-buy:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+}
+
+/* Text animation: fade + slide up with staggered delays */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-content .btn-buy {
+    opacity: 0;
+    transform: translateY(18px);
+    will-change: transform, opacity;
+    animation-name: fadeUp;
+    animation-duration: 700ms;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.2,0.8,0.2,1);
+}
+
+.hero-content h1 { animation-delay: 120ms; }
+.hero-content p { animation-delay: 420ms; }
+.hero-content .btn-buy { animation-delay: 740ms; }
+
+/* 6. Responsive (Mobile) */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 45px; }
+    .hero {
+        background-position: center;
+        text-align: center;
+        justify-content: center;
+    }
+}

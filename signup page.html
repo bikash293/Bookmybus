@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parivahan - Create Account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            /* Signup card ko LEFT side par rakhne ke liye */
+            justify-content: flex-start; 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('background.png.avif') center/cover no-repeat;
+            padding-left: 8%; /* Left side se space */
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 420px;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            /* Card load hone ka smooth transition */
+            transition: transform 0.5s ease; 
+        }
+
+        .signup-card h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .signup-card h2 span {
+            color: #007bff;
+        }
+
+        .signup-card p.subtitle {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        /* Form Row for First & Last Name */
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #eee;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1.5px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            font-size: 14px;
+            /* Focus hone par 0.5s transition */
+            transition: all 0.5s ease; 
+        }
+
+        .input-group input:focus {
+            border-color: #007bff;
+            background: #fff;
+            box-shadow: 0 0 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            /* Hover effect transition 0.5s */
+            transition: all 0.5s ease; 
+        }
+
+        .btn-signup:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #bbb;
+        }
+
+        .footer-text a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            /* Link hover transition 0.5s */
+            transition: color 0.5s ease; 
+        }
+
+        .footer-text a:hover {
+            color: #fff;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding-left: 0;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-card">
+        <h2>Join <span>Parivahan</span></h2>
+        <p class="subtitle">Create your account to start booking.</p>
+        
+        <form action="#">
+            <div class="form-row">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" placeholder="John" required>
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" placeholder="Doe" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="example@mail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+91 00000 00000" required>
+            </div>
+
+            <div class="input-group">
+                <label>Create Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-signup">CREATE ACCOUNT</button>
+        </form>
+
+        <div class="footer-text">
+            Already have an account? <a href="login.html">Log In</a>
+        </div>
+    </div>
+
+</body>
+</html>
